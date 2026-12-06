@@ -22,6 +22,7 @@ export BSI_API_KEY=your_api_key BSI_SENDER_ID=YourApp
 |---|---|
 | [`curl/`](curl/) | Shell scripts: OTP send/verify, SMS, WhatsApp template |
 | [`php/`](php/) | Plain PHP 8 client (cURL, no dependencies) + example |
+| PHP SDK | `composer require bulksmsiraq/php-sdk`: [github.com/bulksmsiraq/php-sdk](https://github.com/bulksmsiraq/php-sdk) |
 | [`laravel/`](laravel/) | Laravel service, controller and routes |
 | [`node/`](node/) | Node.js 18+ client (built-in fetch) + example |
 | [`python/`](python/) | Python client (`requests`) + example |
