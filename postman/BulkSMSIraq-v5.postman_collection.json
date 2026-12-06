@@ -1,0 +1,286 @@
+{
+  "info": {
+    "name": "Bulk SMS Iraq API v5",
+    "description": "OTP (WhatsApp, Telegram, SMS with automatic fallback), SMS and WhatsApp templates for Iraq. Docs: https://bulksmsiraq.com/docs/ · Sign up (free 1,670 IQD test balance): https://bulksmsiraq.com/sign-up/",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "https://gateway.standingtech.com/api/v5"
+    },
+    {
+      "key": "api_key",
+      "value": "YOUR_API_KEY"
+    },
+    {
+      "key": "sender_id",
+      "value": "YourApp"
+    },
+    {
+      "key": "phone",
+      "value": "9647701234567"
+    },
+    {
+      "key": "otp_id",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "OTP",
+      "item": [
+        {
+          "name": "Send OTP – WhatsApp, SMS fallback",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{api_key}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/otp/send",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "otp",
+                "send"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"recipient\": \"{{phone}}\",\n  \"sender_id\": \"{{sender_id}}\",\n  \"channel\": \"whatsapp\",\n  \"fallback\": \"sms\",\n  \"message\": \"auto\",\n  \"lang\": \"en\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Returns an id. Save it in the otp_id variable. lang: en, ar (WhatsApp+SMS); ku, fa (SMS text)."
+          }
+        },
+        {
+          "name": "Send OTP – SMS only, Kurdish",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{api_key}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/otp/send",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "otp",
+                "send"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"recipient\": \"{{phone}}\",\n  \"sender_id\": \"{{sender_id}}\",\n  \"channel\": \"sms\",\n  \"fallback\": \"none\",\n  \"message\": \"auto\",\n  \"lang\": \"ku\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Kurdish Sorani text is available on SMS."
+          }
+        },
+        {
+          "name": "Send OTP – Telegram",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{api_key}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/otp/send",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "otp",
+                "send"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"recipient\": \"{{phone}}\",\n  \"sender_id\": \"{{sender_id}}\",\n  \"channel\": \"telegram\",\n  \"fallback\": \"none\",\n  \"message\": \"auto\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Official Telegram Gateway."
+          }
+        },
+        {
+          "name": "Verify OTP",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{api_key}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/otp/verify",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "otp",
+                "verify"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"recipient\": \"{{phone}}\",\n  \"id\": \"{{otp_id}}\",\n  \"code\": \"482915\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "recipient must be the number the code was sent to. 1512 = wrong code, 1507 = expired or locked."
+          }
+        }
+      ]
+    },
+    {
+      "name": "SMS",
+      "item": [
+        {
+          "name": "Send SMS",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{api_key}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/sms/send",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "sms",
+                "send"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"recipient\": \"{{phone}}\",\n  \"sender_id\": \"{{sender_id}}\",\n  \"message\": \"Your order 578687237 is on its way.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Sent under your registered Sender ID. Response shows sms_count and cost."
+          }
+        }
+      ]
+    },
+    {
+      "name": "WhatsApp",
+      "item": [
+        {
+          "name": "Send template",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{api_key}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/whatsapp/send",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "whatsapp",
+                "send"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"recipient\": \"{{phone}}\",\n  \"sender_id\": \"{{sender_id}}\",\n  \"message\": \"(order_shipped)(Ahmed)(578687237)\",\n  \"lang\": \"en\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Format: (template)(param1)(param2)... Templates must be approved by Meta and added to your account by our team."
+          }
+        }
+      ]
+    }
+  ]
+}
