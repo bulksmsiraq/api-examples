@@ -40,6 +40,7 @@ Full, always-current list: https://bulksmsiraq.com/docs/#errors
 | `1105` | 403 | Account suspended or blocked |  |
 | `1106` | 403 | Not allowed to use this SenderID for the given API KEY |  |
 | `1107` | 403 | Your account has been disabled please contact admin |  |
+| `1108` | 403 | IP address not allowed for this API key | Your IP whitelist (dashboard, Developers page) is on and this IP is not in it. Add the IP or call from an allowed server. |
 
 ## 12xx · Parameters
 
