@@ -7,7 +7,7 @@
   "variable": [
     {
       "key": "base_url",
-      "value": "https://gateway.standingtech.com/api/v5"
+      "value": "https://api.bulksmsiraq.com/api/v5"
     },
     {
       "key": "api_key",

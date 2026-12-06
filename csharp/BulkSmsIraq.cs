@@ -9,7 +9,7 @@ public sealed class BulkSmsIraq
     private readonly HttpClient _http;
     private readonly string _sender;
 
-    public BulkSmsIraq(string apiKey, string senderId, string baseUrl = "https://gateway.standingtech.com/api/v5/")
+    public BulkSmsIraq(string apiKey, string senderId, string baseUrl = "https://api.bulksmsiraq.com/api/v5/")
     {
         _sender = senderId;
         _http = new HttpClient { BaseAddress = new Uri(baseUrl.TrimEnd('/') + "/"), Timeout = TimeSpan.FromSeconds(20) };
@@ -20,7 +20,7 @@ public sealed class BulkSmsIraq
     public static BulkSmsIraq FromEnv() => new(
         Environment.GetEnvironmentVariable("BSI_API_KEY") ?? "",
         Environment.GetEnvironmentVariable("BSI_SENDER_ID") ?? "",
-        Environment.GetEnvironmentVariable("BSI_BASE_URL") ?? "https://gateway.standingtech.com/api/v5/");
+        Environment.GetEnvironmentVariable("BSI_BASE_URL") ?? "https://api.bulksmsiraq.com/api/v5/");
 
     /// <summary>WhatsApp first, SMS fallback. lang: en | ar | ku | fa</summary>
     public Task<JsonElement> SendOtpAsync(string phone, string lang = "en") =>

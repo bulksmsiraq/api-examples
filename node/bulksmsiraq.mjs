@@ -1,6 +1,6 @@
 // Bulk SMS Iraq v5 API client for Node.js 18+ (built-in fetch, no dependencies).
 // Docs: https://bulksmsiraq.com/docs/ · Keep the API key on your server, never in browser or app code.
-const BASE = process.env.BSI_BASE_URL || 'https://gateway.standingtech.com/api/v5';
+const BASE = process.env.BSI_BASE_URL || 'https://api.bulksmsiraq.com/api/v5';
 
 async function post(path, body) {
   const res = await fetch(BASE + path, {

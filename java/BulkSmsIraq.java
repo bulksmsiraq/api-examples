@@ -8,7 +8,7 @@ import java.net.http.HttpResponse;
 import java.time.Duration;
 
 public class BulkSmsIraq {
-    private static final String BASE = System.getenv().getOrDefault("BSI_BASE_URL", "https://gateway.standingtech.com/api/v5");
+    private static final String BASE = System.getenv().getOrDefault("BSI_BASE_URL", "https://api.bulksmsiraq.com/api/v5");
     private static final HttpClient HTTP = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(10)).build();
 
     private static String q(String s) { return "\"" + s.replace("\\", "\\\\").replace("\"", "\\\"") + "\""; }

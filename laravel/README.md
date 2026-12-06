@@ -10,7 +10,7 @@
    'bulksmsiraq' => [
        'key'    => env('BSI_API_KEY'),
        'sender' => env('BSI_SENDER_ID'),
-       'url'    => env('BSI_BASE_URL', 'https://gateway.standingtech.com/api/v5'),
+       'url'    => env('BSI_BASE_URL', 'https://api.bulksmsiraq.com/api/v5'),
    ],
    ```
 3. Copy `app/Services/BulkSmsIraq.php` and `app/Http/Controllers/OtpController.php`, then add the routes from `routes.php`.

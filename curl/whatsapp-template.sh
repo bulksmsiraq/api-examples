@@ -5,7 +5,7 @@
 set -euo pipefail
 PHONE="${1:?phone}"; MSG="${2:?(template)(param1)...}"; LANG_CODE="${3:-en}"
 BODY=$(python3 -c 'import json,sys;print(json.dumps({"recipient":sys.argv[1],"sender_id":sys.argv[2],"message":sys.argv[3],"lang":sys.argv[4]}))' "$PHONE" "${BSI_SENDER_ID:?set BSI_SENDER_ID}" "$MSG" "$LANG_CODE")
-curl -sS -X POST "${BSI_BASE_URL:-https://gateway.standingtech.com/api/v5}/whatsapp/send" \
+curl -sS -X POST "${BSI_BASE_URL:-https://api.bulksmsiraq.com/api/v5}/whatsapp/send" \
   -H "Authorization: Bearer ${BSI_API_KEY:?set BSI_API_KEY}" \
   -H "Content-Type: application/json" -H "Accept: application/json" -d "$BODY"
 echo

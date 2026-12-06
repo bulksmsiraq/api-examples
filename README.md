@@ -33,7 +33,7 @@ export BSI_API_KEY=your_api_key BSI_SENDER_ID=YourApp
 
 ## Endpoints
 
-Base URL: `https://gateway.standingtech.com/api/v5` · Header: `Authorization: Bearer <API_KEY>` · JSON in, JSON out.
+Base URL: `https://api.bulksmsiraq.com/api/v5` (the previous address `https://gateway.standingtech.com/api/v5` keeps working for existing integrations) · Header: `Authorization: Bearer <API_KEY>` · JSON in, JSON out.
 
 | Endpoint | Body | Notes |
 |---|---|---|

@@ -9,13 +9,13 @@ final class BulkSmsIraq
     public function __construct(
         private string $apiKey,
         private string $senderId,
-        private string $baseUrl = 'https://gateway.standingtech.com/api/v5',
+        private string $baseUrl = 'https://api.bulksmsiraq.com/api/v5',
     ) {}
 
     public static function fromEnv(): self
     {
         return new self((string) getenv('BSI_API_KEY'), (string) getenv('BSI_SENDER_ID'),
-            (string) (getenv('BSI_BASE_URL') ?: 'https://gateway.standingtech.com/api/v5'));
+            (string) (getenv('BSI_BASE_URL') ?: 'https://api.bulksmsiraq.com/api/v5'));
     }
 
     /** Send a code. channel: whatsapp|telegram|sms; fallback (WhatsApp only): sms|telegram|none; lang: en|ar|ku|fa */

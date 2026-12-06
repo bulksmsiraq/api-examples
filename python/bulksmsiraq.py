@@ -3,7 +3,7 @@ Keep the API key on your server (environment variable), never in a mobile or bro
 import os
 import requests
 
-BASE = os.environ.get("BSI_BASE_URL", "https://gateway.standingtech.com/api/v5")
+BASE = os.environ.get("BSI_BASE_URL", "https://api.bulksmsiraq.com/api/v5")
 
 
 def _post(path, body):
