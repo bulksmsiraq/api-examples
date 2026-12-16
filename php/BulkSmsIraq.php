@@ -40,8 +40,11 @@ final class BulkSmsIraq
     /** Send an approved WhatsApp template: sendTemplate('9647...', 'order_shipped', ['Ahmed', '578687237'], 'ar') */
     public function sendTemplate(string $phone, string $template, array $params = [], string $lang = 'en'): array
     {
-        $message = '(' . $template . ')' . implode('', array_map(fn ($p) => '(' . $p . ')', $params));
-        return $this->post('/whatsapp/send', ['recipient' => $phone, 'sender_id' => $this->senderId, 'message' => $message, 'lang' => $lang]);
+        $body = ['recipient' => $phone, 'sender_id' => $this->senderId, 'template' => $template, 'lang' => $lang];
+        foreach (array_values($params) as $i => $value) {
+            $body['param' . ($i + 1)] = (string) $value;   // param1, param2, ... in the template's order
+        }
+        return $this->post('/whatsapp/send', $body);
     }
 
     private function post(string $path, array $body): array

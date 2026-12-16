@@ -40,7 +40,7 @@ Base URL: `https://api.bulksmsiraq.com/api/v5` (the previous address `https://ga
 | `POST /otp/send` | `recipient`, `sender_id`, `channel` (`whatsapp`/`telegram`/`sms`), `fallback` (`sms`/`telegram`/`none`), `message` (`auto` or your numeric code), `lang` (`en`/`ar`/`ku`/`fa`) | Returns `id`. Fallback works with `channel: whatsapp` only. |
 | `POST /otp/verify` | `recipient` (same number), `id`, `code`, optional `expire: "no"` | `{"status":"success"}` = correct |
 | `POST /sms/send` | `recipient`, `sender_id`, `message` | Any language; response shows `sms_count` and `cost` |
-| `POST /whatsapp/send` | `recipient`, `sender_id`, `message: "(template)(param1)(param2)"`, `lang` | Template must be approved by Meta and added to your account |
+| `POST /whatsapp/send` | `recipient`, `sender_id`, `template`, `param1`, `param2`, ..., `lang` | Template must be approved by Meta and added to your account. Your template names and how many values each needs: portal > Templates > My templates. The older `message: "(template)(param1)(param2)"` format still works. |
 
 Phone numbers: international format without `+`, e.g. `9647701234567`.
 

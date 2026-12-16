@@ -32,5 +32,6 @@ def send_sms(phone, text):
 
 def send_template(phone, template, params=(), lang="en"):
     """Approved WhatsApp template, e.g. send_template('9647...', 'order_shipped', ['Ahmed', '578687237'], 'ar')"""
-    message = f"({template})" + "".join(f"({p})" for p in params)
-    return _post("/whatsapp/send", {"recipient": phone, "sender_id": os.environ["BSI_SENDER_ID"], "message": message, "lang": lang})
+    body = {"recipient": phone, "sender_id": os.environ["BSI_SENDER_ID"], "template": template, "lang": lang}
+    body.update({f"param{i}": str(p) for i, p in enumerate(params, start=1)})  # param1, param2, ... in the template's order
+    return _post("/whatsapp/send", body)

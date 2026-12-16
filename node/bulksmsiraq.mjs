@@ -25,4 +25,7 @@ export const sendSms = (phone, text) => post('/sms/send', { recipient: phone, se
 
 /** Approved template: sendTemplate('9647...', 'order_shipped', ['Ahmed', '578687237'], 'ar') */
 export const sendTemplate = (phone, template, params = [], lang = 'en') =>
-  post('/whatsapp/send', { recipient: phone, sender_id: sender(), message: `(${template})` + params.map((p) => `(${p})`).join(''), lang });
+  post('/whatsapp/send', {
+    recipient: phone, sender_id: sender(), template, lang,
+    ...Object.fromEntries(params.map((p, i) => [`param${i + 1}`, String(p)])), // param1, param2, ... in the template's order
+  });

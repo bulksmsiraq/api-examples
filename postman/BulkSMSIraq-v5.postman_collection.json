@@ -270,14 +270,14 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"recipient\": \"{{phone}}\",\n  \"sender_id\": \"{{sender_id}}\",\n  \"message\": \"(order_shipped)(Ahmed)(578687237)\",\n  \"lang\": \"en\"\n}",
+              "raw": "{\n  \"recipient\": \"{{phone}}\",\n  \"sender_id\": \"{{sender_id}}\",\n  \"template\": \"order_shipped\",\n  \"lang\": \"en\",\n  \"param1\": \"Ahmed\",\n  \"param2\": \"578687237\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
                 }
               }
             },
-            "description": "Format: (template)(param1)(param2)... Templates must be approved by Meta and added to your account by our team."
+            "description": "Send \"template\" plus its values as \"param1\", \"param2\", ... in the template's order. Your template names and how many values each needs: portal > Templates > My templates. Templates must be approved by Meta and added to your account by our team. The older format \"message\": \"(order_shipped)(Ahmed)(578687237)\" still works."
           }
         }
       ]
