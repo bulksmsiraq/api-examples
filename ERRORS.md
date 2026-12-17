@@ -67,6 +67,7 @@ Full, always-current list: https://bulksmsiraq.com/docs/#errors
 | `1218` | 400 | Only sms/telegram allowed as fallback for WhatsApp | fallback works only with channel "whatsapp". |
 | `1219` | 400 | Message Format was invalid | WhatsApp: send `template` (with `param1`, `param2`, ...) or `message`. |
 | `1220` | 400 | Country blocked by your settings | The number's country is blocked for this Sender ID (portal > International countries). |
+| `1221` | 400 | This channel is off for this country in your settings | E.g. SMS abroad switched off for this Sender ID (WhatsApp only). Not charged. Change it in the portal > International countries. |
 
 ## 13xx · Rate limits & quotas
 
